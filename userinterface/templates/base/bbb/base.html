@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}Interview Project{% endblock %}</title>
+
+  <!-- Tailwind -->
+  <link href="{% static 'css/output.css' %}" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Notifications -->
+  {% include ".e/components/messages.html" %}
+  userinterface\templates\components\messages.html
+
+  <!-- Main Content -->
+  <main class="min-h-screen">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Loader -->
+  {% include "base/components/loader.html" %}
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
